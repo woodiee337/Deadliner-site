@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Deadliner — заметки и сроки в одном месте.">
+    <title>Deadliner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Перейти к заметкам</a>
+
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="Deadliner — главная">
+            <img src="images/shapka1.svg" alt="Deadliner">
+        </a>
+        <label class="search-box" for="note-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="note-search" type="search" placeholder="Поиск" aria-label="Поиск заметок">
+        </label>
+        <div class="topbar-actions">
+            <button class="icon-button" id="notifications-button" type="button" aria-label="Включить уведомления" title="Включить уведомления">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <button class="install-button" id="install-button" type="button" hidden>Установить</button>
+        </div>
+    </header>
+
+    <div class="app-layout" id="top">
+        <aside class="sidebar" aria-label="Разделы">
+            <nav class="side-nav" aria-label="Разделы сайта">
+                <a class="nav-link is-active" href="#notes" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.3 14.6a7 7 0 1 1 7.4 0c-.9.7-1.3 1.5-1.5 2.4H9.8c-.2-.9-.6-1.7-1.5-2.4Z"/></svg>
+                    <span>Заметки</span>
+                </a>
+                <button class="nav-link" type="button" data-filter="upcoming" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+                    <span>Напоминания</span>
+                </button>
+                <button class="nav-link" type="button" data-filter="done" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 4h8M12 11v6m-3-3 3 3 3-3"/></svg>
+                    <span>Выполненные</span>
+                </button>
+                <a class="nav-link" href="#contacts">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                    <span>Контакты</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="main-content">
+            <section id="notes" class="notes-section" aria-labelledby="notes-title">
+                <h1 id="notes-title">Заметки</h1>
+
+                <form class="note-composer" id="task-form">
+                    <label class="visually-hidden" for="task-title">Заголовок заметки</label>
+                    <input id="task-title" name="title" type="text" placeholder="Заголовок" maxlength="120" autocomplete="off">
+                    <label class="visually-hidden" for="note-body">Текст заметки</label>
+                    <textarea id="note-body" name="body" rows="2" maxlength="1000" placeholder="Текст заметки..."></textarea>
+                    <div class="composer-footer">
+                        <label class="date-field" for="task-deadline"><span aria-hidden="true">◷</span><span class="visually-hidden">Срок</span>
+                            <input id="task-deadline" name="deadline" type="date" aria-label="Срок заметки">
+                        </label>
+                        <button class="primary-button" type="submit">Сохранить</button>
+                    </div>
+                </form>
+
+                <ul class="note-grid" id="task-list" aria-live="polite" aria-label="Список заметок">
+                    <li class="note-card note-yellow" data-title="Сдать работу по информатике" data-body="Проверить требования и загрузить готовую работу." data-deadline="2026-12-11" data-category="Учёба" data-done="false">
+                        <h2 class="note-title">Сдать работу по информатике</h2>
+                        <p class="note-body">Проверить требования и загрузить готовую работу.</p>
+                        <p class="note-deadline"><span aria-hidden="true">◷</span> <time datetime="2026-12-11">11.12.2026</time></p>
+                        <div class="note-actions"><label class="done-control"><input type="checkbox"><span>Готово</span></label><button class="delete-button" type="button">Удалить</button></div>
+                    </li>
+                    <li class="note-card note-green" data-title="Получить зачёт по информатике" data-body="Подготовиться и уточнить дату зачёта." data-deadline="2026-12-30" data-category="Учёба" data-done="false">
+                        <h2 class="note-title">Получить зачёт по информатике</h2>
+                        <p class="note-body">Подготовиться и уточнить дату зачёта.</p>
+                        <p class="note-deadline"><span aria-hidden="true">◷</span> <time datetime="2026-12-30">30.12.2026</time></p>
+                        <div class="note-actions"><label class="done-control"><input type="checkbox"><span>Готово</span></label><button class="delete-button" type="button">Удалить</button></div>
+                    </li>
+                </ul>
+
+                <div class="empty-state" id="empty-state" hidden>
+                    <h2>Заметок пока нет</h2>
+                    <p>Создай заметку в поле выше.</p>
+                </div>
+            </section>
+
+            <section class="about-section" id="contacts" aria-labelledby="contacts-title">
+                <h2 id="contacts-title">Контакты</h2>
+                <p><a href="mailto:den1xser707@gmail.com">den1xser707@gmail.com</a></p>
+                <p><a href="https://github.com/woodiee337" target="_blank" rel="noopener noreferrer">https://github.com/woodiee337</a></p>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js" defer></script>
+</body>
+</html>

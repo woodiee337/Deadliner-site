@@ -1,0 +1,19 @@
+{
+  "name": "Deadliner — планировщик задач",
+  "short_name": "Deadliner",
+  "description": "Простой планировщик учебных задач и дедлайнов.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
